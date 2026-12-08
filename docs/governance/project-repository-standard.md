@@ -1,5 +1,5 @@
 # Gold Lite — Canonical Repository Contract
-**Status:** Gold Lite 0.4.0 engineering extension owner-approved for merge; release tag not yet verified. Tier 0 default remains Gold Lite 4-file minimal. One contract for all stacks.
+**Status:** Gold Lite 0.5.0 QA extension owner-approved for integration; stable tag/release to verify. Tier 0 default remains Gold Lite 4-file minimal. One contract for all stacks.
 **Default process profile:** GOLD Lite for all active projects; GOLD Enterprise = PAUSE. Corporate security / PROD policies remain mandatory; do not grant new agent privileges by adopting Lite.
 
 ## Tier 0 (every project)
@@ -28,6 +28,11 @@ The core + this contract already define TASK, Git evidence, scoped GO, risk and 
 
 ### Tier 2 engineering extension — only when code exists
 For source-code projects, optionally add `.cursor/rules/32-engineering-rules.mdc` (`alwaysApply: false`) and its dependency closure: `docs/governance/readable-code-standard.md`, `docs/testing/verification-matrix.md`, `docs/architecture/language-tool-profile.md`, and `.cursor/skills/systematic-debug/SKILL.md` **required in the dependency closure when rule 32 is enabled**, because rule 32 links to that Skill. Optional activation of the Skill is separate from required file availability. Record exact source→target hashes in project manifest, confirm Cursor actually applies the rule (by scope/globs or explicit project enablement). This **does not change** the Tier 0 default minimal set of four files and does not impose a new stack, CI, 100% coverage or TDD.
+
+### Tier 2 independent QA extension — when code behavior needs testing
+Optional QA package: `.cursor/rules/40-review-qa-rules.mdc` (`alwaysApply: false`), `.cursor/agents/qa-tester.md`, `.cursor/skills/qa-regression/SKILL.md`, `docs/testing/test-report-template.md`. When the QA rule/Skill is copied, also include its **actual relative-link dependency closure**, including `docs/testing/verification-matrix.md`, `.cursor/rules/32-engineering-rules.mdc` and `.cursor/skills/systematic-debug/SKILL.md` where linked (or replace links explicitly and retest). QA requires the **complete Tier 2 Engineering dependency package at the same pinned source SHA**, including `docs/governance/readable-code-standard.md` and `docs/architecture/language-tool-profile.md`. Follow transitive Markdown links from copied files (including source-only TASK links), include the referenced file or explicitly remove/replace that link and recheck. A project already using Tier 2 Engineering may reuse its pinned files; never mix unrelated source SHAs.
+
+QA by risk: LOW author self-check; MEDIUM one fresh independent context for review + targeted QA; HIGH independent QA separate from reviewer. Behavioral QA requires actual runnable evidence; documentation-only changes do not need product tests. None of this expands Tier 0 default minimal, adds separate review PRs, changes PROD privileges or enables Enterprise tooling.
 
 ## ID / task / approval
 All agents (GPT/CUR/CLA/other registered executors) share **one project task registry** `docs/tasks/`, not separate folders per agent. ID: `<EXECUTOR>-<PROJECT>-<NNN>`, with **one project-wide counter** regardless of executor; no reuse of legacy IDs. Handoff: `<ID> — <short explanation>`, full TASK stored once in Git. DEC-`XXXX`, ADR-`XXXX`. Status (all agents): **BACKLOG → IN PROGRESS → REVIEW → TESTING → DONE**, plus **BLOCKED / PAUSE / REJECTED**. LOW may skip REVIEW/TESTING without extra PR. Permissions are a separate **APPROVED_FOR_CHANGE** field (owner/scope/STOP), never implied by status. Legacy states remain readable; no history rewrite.
