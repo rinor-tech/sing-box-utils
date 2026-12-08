@@ -21,4 +21,4 @@
 Tip commit SHA intentionally omitted from this report body.
 
 ## PR
-(pending) (REVIEW; no self-merge)
+https://github.com/rinor-tech/sing-box-utils/pull/7 (REVIEW; no self-merge)
