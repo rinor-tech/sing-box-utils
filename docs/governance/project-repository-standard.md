@@ -1,5 +1,5 @@
 # Gold Lite — Canonical Repository Contract
-**Status:** DRAFT 0.3.0-rc.1. One contract for all stacks. Stable v0.2.0 is unchanged.
+**Status:** Gold Lite 0.4.0 engineering extension owner-approved for merge; release tag not yet verified. Tier 0 default remains Gold Lite 4-file minimal. One contract for all stacks.
 **Default process profile:** GOLD Lite for all active projects; GOLD Enterprise = PAUSE. Corporate security / PROD policies remain mandatory; do not grant new agent privileges by adopting Lite.
 
 ## Tier 0 (every project)
@@ -25,6 +25,9 @@ The core + this contract already define TASK, Git evidence, scoped GO, risk and 
 
 ## Tier 2 (when code/release exists)
 `docs/architecture/`, `docs/adr/`, `docs/testing/`, `docs/releases/`, `CHANGELOG.md` when needed. Executable tests use the stack's conventions. Python: optional `src/` and `tests/`; Go: `go.mod`, optional `cmd/`/`internal/`, `*_test.go`; Bitrix/React/C use their native structures. Do not force a universal `src/`.
+
+### Tier 2 engineering extension — only when code exists
+For source-code projects, optionally add `.cursor/rules/32-engineering-rules.mdc` (`alwaysApply: false`) and its dependency closure: `docs/governance/readable-code-standard.md`, `docs/testing/verification-matrix.md`, `docs/architecture/language-tool-profile.md`, and `.cursor/skills/systematic-debug/SKILL.md` **required in the dependency closure when rule 32 is enabled**, because rule 32 links to that Skill. Optional activation of the Skill is separate from required file availability. Record exact source→target hashes in project manifest, confirm Cursor actually applies the rule (by scope/globs or explicit project enablement). This **does not change** the Tier 0 default minimal set of four files and does not impose a new stack, CI, 100% coverage or TDD.
 
 ## ID / task / approval
 All agents (GPT/CUR/CLA/other registered executors) share **one project task registry** `docs/tasks/`, not separate folders per agent. ID: `<EXECUTOR>-<PROJECT>-<NNN>`, with **one project-wide counter** regardless of executor; no reuse of legacy IDs. Handoff: `<ID> — <short explanation>`, full TASK stored once in Git. DEC-`XXXX`, ADR-`XXXX`. Status (all agents): **BACKLOG → IN PROGRESS → REVIEW → TESTING → DONE**, plus **BLOCKED / PAUSE / REJECTED**. LOW may skip REVIEW/TESTING without extra PR. Permissions are a separate **APPROVED_FOR_CHANGE** field (owner/scope/STOP), never implied by status. Legacy states remain readable; no history rewrite.
