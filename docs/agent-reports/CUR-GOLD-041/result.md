@@ -17,3 +17,6 @@
 
 ## Note
 Tip commit SHA intentionally omitted from this report body.
+
+## PR
+https://github.com/rinor-tech/sing-box-utils/pull/6 (REVIEW; no self-merge)
