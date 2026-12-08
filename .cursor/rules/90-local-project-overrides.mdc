@@ -1,0 +1,19 @@
+---
+description: "Local project overrides — SBU"
+alwaysApply: true
+---
+
+# Local Project Overrides — sing-box-utils
+
+- **Project ID / slug:** SBU / `sing-box-utils`
+- **Repository:** https://github.com/rinor-tech/sing-box-utils
+- **Gold source:** https://github.com/rinor-tech/engineering_playbook_gold
+- **Gold version / pin:** `v0.3.0` / `273d80fddc7e242fb5b2603c29ac26d0986771b9` (see [docs/playbook-sync.md](../../docs/playbook-sync.md))
+- **Bootstrap profile:** minimal / adopt-existing (CUR-GOLD-037 preparatory PR; merge requires separate owner GO)
+
+- **Purpose (audit):** helper scripts/config around sing-box routing (`scripts/`, `sbroute`, `config.json`) — not an application product
+- **Do not change** live network routes, device configs, or running sing-box services in this PR
+- **Minimal Lite only;** no empty ceremony directories
+- **Secrets/endpoints:** never commit private endpoints or credentials
+
+Локальное правило уточняет Gold Lite, но не отменяет согласование PROD, защиту секретов/корпоративных данных и честность проверок. Конфликт документировать и отправить на review.
