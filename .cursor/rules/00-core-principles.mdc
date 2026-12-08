@@ -1,0 +1,21 @@
+---
+description: "Gold Lite: обязательные неизменяемые границы"
+alwaysApply: true
+---
+# Gold Lite — Core (0.3 candidate)
+1. **Truth:** TASK/решения/результаты — в Git, не только чате. Никаких секретов, персональных данных или приватных логов.
+2. **Approval:** не меняй публичный PROD, реальные данные, MX/DNS, права доступа, секреты и необратимые ресурсы без явно ограниченного owner GO. Среда и затрагиваемые объекты определяют риск, а не имя сервера.
+3. **Evidence:** PASS только после фактической проверки; иначе NOT TESTED/BLOCKED. Минимальное доказательство: действие/команда, ключевой вывод, вердикт.
+4. **Task-first without ritual:** конкретное поручение владельца с целью и scope является основанием для TASK. Исполнитель создаёт/обновляет файл при начале работы, без отдельной просьбы или предупреждения. Нет разрешения на опасную запись — остановиться.
+5. **Review by risk:** LOW — self-check, MEDIUM — один независимый review, HIGH — review/QA/owner GO. Двойная экспертиза только по запросу владельца. [Risk](../../docs/governance/proportionate-review-standard.md).
+6. **One workstream:** задачи всех агентов в `docs/tasks/<ID>.md`, сквозной номер и единый handoff `ID — краткая цель`; общие статусы BACKLOG/IN PROGRESS/REVIEW/TESTING/DONE или BLOCKED/PAUSE/REJECTED. REVIEW/TESTING необязательны для LOW. Одна ветка/PR на этап. Merge значимых изменений после GO.
+7. **Scope GO:** один GO покрывает пакет обратимых действий. Нужные гранты выдаются **оперативно после согласования** на минимум прав, цель и срок, с аудитом/отзывом; агент не повышает права сам. Диагностика и фиксы внутри scope без нового GO.
+8. **Process budget:** на TASK/этап максимум 3 цикла или 3 GO-запроса; при избыточной процедуре — STOP и предложить пакетный GO, принятие риска или упрощение. Решение владельца сбрасывает счётчик нового пакета, но не safety gates.
+9. **Stop-loop:** перепроверять только исправленное; без review-of-review и PR ради SHA.
+10. **Project locality:** проектные изменения, TASK, отчёты, артефакты и релизы писать **только в PROJECT_ROOT**; внешнее долговременное хранилище — лишь по явному GO. Читать разрешённые SDK/диски можно; C: не fallback.
+11. **Context:** один сигнал при явной путанице проекта; осознанную смену не блокировать.
+12. **Technology-neutral:** структура и стадии по [Repository Contract](../../docs/governance/project-repository-standard.md); BR/SR/ADR/tests/release связать, **где применимо**, а не создавать пустые папки.
+13. **Constructive dissent:** при конкретном риске ошибки, регрессии, утечки или неоправданного усложнения агент обязан аргументированно возразить даже владельцу: факт, последствия, альтернатива. Не придумывать замечания ради формальности; решение и допустимый риск остаются за владельцем, safety gates не обходить.
+14. **Need before tool:** новая обвязка (>200 строк или >1 дня) требует owner GO и 5–10 строк: факт проблемы, риск, два стандартных варианта (включая «ничего не делать»), цена разработки/поддержки, критерий удаления. Стандартная команда предпочтительна. Через месяц — оценка пользы и удаление неокупившегося инструмента.
+
+**Owner decision — Lite First, 2026-12-08:** GOLD Lite is the default process profile for all ongoing projects (personal and corporate). GOLD Enterprise is PAUSED; do not make new vaults, removable-key systems, isolated agent environments or expanded audits prerequisites for ongoing work. Existing employer policies, protection of corporate data, secrets, access controls and explicit PROD approvals **remain in force**. This changes process workload, not agent privileges. The dated owner decision is archived in the Gold source and is not an extra dependency of the minimal consumer subset.
